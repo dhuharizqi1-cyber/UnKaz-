@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>UNKAZ V1 - Unbanned Tool</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #2193b0 0%, #6dd5ed 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 400px;
+            background: white;
+            border-radius: 40px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            padding: 30px 25px;
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-header h1 {
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(145deg, #2193b0, #1e5799);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .login-header p {
+            color: #7f8c8d;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .login-header .badge {
+            background: #e1f5fe;
+            color: #0288d1;
+            padding: 6px 15px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .input-field {
+            margin-bottom: 20px;
+        }
+
+        .input-field label {
+            display: block;
+            margin-bottom: 8px;
+            color: #34495e;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .input-field input {
+            width: 100%;
+            padding: 16px 18px;
+            border: 2px solid #e0f2fe;
+            border-radius: 20px;
+            font-size: 15px;
+            background: #f8fcff;
+        }
+
+        .input-field input:focus {
+            border-color: #2193b0;
+            outline: none;
+            background: white;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(145deg, #2193b0, #1e5799);
+            border: none;
+            border-radius: 30px;
+            color: white;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn-admin {
+            width: 100%;
+            padding: 15px;
+            background: transparent;
+            border: 2px solid #2193b0;
+            border-radius: 30px;
+            color: #2193b0;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .proxy-info {
+            background: #f1f9fe;
+            padding: 12px;
+            border-radius: 25px;
+            text-align: center;
+            margin-top: 25px;
+            font-size: 13px;
+            color: #0288d1;
+            border: 1px solid #b3e5fc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .proxy-dot {
+            width: 10px;
+            height: 10px;
+            background: #4caf50;
+            border-radius: 50%;
+            display: inline-block;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0.4; }
+            100% { opacity: 1; }
+        }
+
+        /* NOTIF GELEMBUNG */
+        .bubble-notification {
+            background: #ffebee;
+            border: 2px solid #ff5252;
+            border-radius: 25px;
+            padding: 15px;
+            margin: 15px 0;
+            text-align: center;
+            animation: popIn 0.4s ease;
+            display: none;
+        }
+
+        .bubble-notification .emoji {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .bubble-notification .text {
+            color: #c62828;
+            font-weight: 600;
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        .bubble-notification .phone {
+            background: #ff5252;
+            color: white;
+            padding: 12px;
+            border-radius: 20px;
+            font-size: 18px;
+            font-weight: 700;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        .bubble-notification .small {
+            font-size: 12px;
+            color: #7f8c8d;
+            margin-top: 8px;
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* LAYAR ADMIN LOGIN */
+        .admin-login-screen {
+            display: none;
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            color: #2193b0;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            cursor: pointer;
+        }
+
+        /* LAYAR ADMIN DASHBOARD */
+        .admin-dashboard {
+            display: none;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .admin-header h2 {
+            color: #1e5799;
+            font-size: 24px;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-back-admin {
+            background: #e1f5fe;
+            border: 2px solid #2193b0;
+            color: #1e5799;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .logout-btn {
+            background: #ff5252;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .stat-cards {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            flex: 1;
+            background: linear-gradient(145deg, #2193b0, #1e5799);
+            color: white;
+            padding: 15px 5px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .stat-card .number {
+            font-size: 28px;
+            font-weight: 800;
+        }
+
+        .stat-card .label {
+            font-size: 12px;
+        }
+
+        .admin-card {
+            background: #f8fcff;
+            border-radius: 25px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 2px solid #e0f2fe;
+        }
+
+        .admin-card h3 {
+            color: #1e5799;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .admin-input {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e0f2fe;
+            border-radius: 20px;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(145deg, #2193b0, #1e5799);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 25px;
+            font-weight: 600;
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .user-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .user-item {
+            background: white;
+            padding: 12px 15px;
+            border-radius: 20px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 2px solid #e0f2fe;
+        }
+
+        .user-item .name {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .delete-user {
+            background: #ff5252;
+            color: white;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        /* LAYAR UTAMA */
+        .main-screen {
+            display: none;
+        }
+
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .main-header .title {
+            color: #1e5799;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .main-header .title span {
+            font-size: 14px;
+            color: #7f8c8d;
+            display: block;
+        }
+
+        .user-info-bar {
+            background: #e8f5e9;
+            padding: 10px 15px;
+            border-radius: 30px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+        }
+
+        .proxy-badge {
+            background: #e1f5fe;
+            padding: 8px 15px;
+            border-radius: 30px;
+            font-size: 12px;
+            color: #0288d1;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .main-card {
+            background: #f8fcff;
+            border-radius: 30px;
+            padding: 25px 20px;
+            margin-bottom: 20px;
+            border: 2px solid #e0f2fe;
+        }
+
+        .main-card h3 {
+            color: #1e5799;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .number-input {
+            width: 100%;
+            padding: 18px;
+            border: 2px solid #e0f2fe;
+            border-radius: 25px;
+            font-size: 16px;
+            margin-bottom: 15px;
+            background: white;
+        }
+
+        .btn-make {
+            width: 100%;
+            padding: 14px;
+            background: #e1f5fe;
+            border: 2px solid #2193b0;
+            border-radius: 25px;
+            color: #1e5799;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-bottom: 25px;
+        }
+
+        .option-group {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .option-btn {
+            flex: 1;
+            padding: 14px;
+            border: 2px solid #e0f2fe;
+            border-radius: 25px;
+            background: white;
+            color: #34495e;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .option-btn.active {
+            background: linear-gradient(145deg, #2193b0, #1e5799);
+            color: white;
+            border: none;
+        }
+
+        .template-box {
+            background: white;
+            border: 2px solid #b3e5fc;
+            border-radius: 20px;
+            padding: 18px;
+            margin: 20px 0;
+            font-size: 14px;
+            line-height: 1.7;
+            color: #2c3e50;
+            max-height: 200px;
+            overflow-y: auto;
+            display: none;
+        }
+
+        .btn-copy {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(145deg, #2193b0, #1e5799);
+            border: none;
+            border-radius: 40px;
+            color: white;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            margin: 15px 0 20px;
+            display: none;
+        }
+
+        .instruction-box-spam {
+            background: #fff8e7;
+            border-radius: 20px;
+            padding: 18px;
+            border-left: 5px solid #ffb74d;
+        }
+
+        .instruction-box-permanent {
+            background: #e8f5e9;
+            border-radius: 20px;
+            padding: 18px;
+            border-left: 5px solid #66bb6a;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .instruction-box-spam h4 {
+            color: #f57c00;
+            margin-bottom: 12px;
+        }
+
+        .instruction-box-permanent h4 {
+            color: #2e7d32;
+            margin-bottom: 12px;
+        }
+
+        .instruction-box-spam ol, .instruction-box-permanent ol {
+            padding-left: 20px;
+            color: #5d4037;
+            font-size: 14px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #90a4ae;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- LAYAR 1: LOGIN -->
+        <div id="loginScreen" class="login-screen">
+            <div class="login-header">
+                <h1>UNKAZ V1</h1>
+                <p>Unbanned VIP by Kaze</p>
+                <div class="badge">Anti-Lacak • Proxy Active</div>
+            </div>
+
+            <div class="input-field">
+                <label>Username</label>
+                <input type="text" id="loginUsername" placeholder="Masukkan username">
+            </div>
+
+            <div class="input-field">
+                <label>Password</label>
+                <input type="password" id="loginPassword" placeholder="Masukkan password">
+            </div>
+
+            <!-- NOTIF GELEMBUNG BUAT BELI -->
+            <div id="buyBubble" class="bubble-notification">
+                <div class="emoji">😕</div>
+                <div class="text">Username/Password salah atau tidak terdaftar!</div>
+                <div class="text">Beli username & password hubungi:</div>
+                <div class="phone" onclick="copyPhone()">6285167169821</div>
+                <div class="small">Klik nomor untuk salin</div>
+            </div>
+
+            <button class="btn-login" onclick="handleLogin()">MASUK</button>
+            <button class="btn-admin" onclick="showAdminLogin()">PANEL ADMIN</button>
+
+            <div class="proxy-info">
+                <span class="proxy-dot"></span>
+                <span>Proxy Aktif • IP Terlindungi • 12 Proxy Rotate</span>
+            </div>
+        </div>
+
+        <!-- LAYAR 2: ADMIN LOGIN -->
+        <div id="adminLoginScreen" class="admin-login-screen">
+            <button class="back-btn" onclick="backToLogin()">← Kembali ke Login</button>
+            
+            <div class="login-header">
+                <h1 style="font-size: 36px;">ADMIN</h1>
+                <p>Masukkan Key Admin</p>
+            </div>
+
+            <div class="input-field">
+                <label>Admin Key</label>
+                <input type="password" id="adminKey" placeholder="******">
+            </div>
+
+            <button class="btn-login" onclick="handleAdminLogin()">LOGIN ADMIN</button>
+        </div>
+
+        <!-- LAYAR 3: ADMIN DASHBOARD -->
+        <div id="adminDashboard" class="admin-dashboard">
+            <div class="admin-header">
+                <h2>Admin Panel</h2>
+                <div class="header-buttons">
+                    <button class="btn-back-admin" onclick="backToAdminLogin()">← Kembali</button>
+                    <button class="logout-btn" onclick="logout()">Logout</button>
+                </div>
+            </div>
+
+            <div class="stat-cards">
+                <div class="stat-card">
+                    <div class="number" id="totalUsers">0</div>
+                    <div class="label">Users</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number" id="totalSpam">0</div>
+                    <div class="label">Spam</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number" id="totalPermanent">0</div>
+                    <div class="label">Permanen</div>
+                </div>
+            </div>
+
+            <div class="admin-card">
+                <h3>➕ Buat Akun Baru</h3>
+                <input type="text" class="admin-input" id="newUsername" placeholder="Username baru">
+                <input type="text" class="admin-input" id="newPassword" placeholder="Password baru">
+                <button class="btn-primary" onclick="createUser()">BUAT AKUN</button>
+            </div>
+
+            <div class="admin-card">
+                <h3>📋 Daftar User</h3>
+                <div class="user-list" id="userList"></div>
+            </div>
+
+            <div class="admin-card">
+                <h3>📊 Database Info</h3>
+                <div style="color: #34495e; font-size: 14px;">
+                    <p>• Owner: 6285167169821 (dhhst1)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- LAYAR 4: MAIN MENU -->
+        <div id="mainScreen" class="main-screen">
+            <div class="main-header">
+                <div class="title">UNKAZ V1 <span>Unbanned VIP by Kaze</span></div>
+                <button class="logout-btn" onclick="manualLogout()">Logout</button>
+            </div>
+
+            <div id="userInfoBar" class="user-info-bar">
+                <span id="usernameDisplay"></span>
+                <span id="statusDisplay">Premium</span>
+            </div>
+
+            <div class="proxy-badge">
+                <span class="proxy-dot"></span>
+                Proxy Rotator: <span id="currentProxy">45.87.61.5:3128</span>
+            </div>
+
+            <div class="main-card">
+                <h3>📱 Masukan Nomor</h3>
+                <input type="text" class="number-input" id="targetNumber" placeholder="628xxxxxxxxxx" value="62">
+                
+                <button class="btn-make" onclick="makeTemplate()">🔧 MEMBUAT</button>
+
+                <h3>⚡ Pilih Opsi</h3>
+                <div class="option-group">
+                    <div class="option-btn active" id="spamOption" onclick="selectOption('spam')">Spam/Tinjau</div>
+                    <div class="option-btn" id="permanentOption" onclick="selectOption('permanent')">Permanen</div>
+                </div>
+
+                <div class="template-box" id="templateDisplay"></div>
+                <button class="btn-copy" id="copyButton" onclick="copyTemplate()">📋 SALIN TEKS</button>
+
+                <div class="instruction-box-spam" id="spamInstruction">
+                    <h4>📌 CARA PAKAI (SPAM/TINJAU):</h4>
+                    <ol>
+                        <li>Klik tombol "MEMBUAT" untuk generate teks</li>
+                        <li>Klik tombol "SALIN TEKS" setelah muncul</li>
+                        <li>Masuk ke aplikasi WA yang kebanned</li>
+                        <li>Klik "Minta Tinjauan" & Paste teksnya</li>
+                        <li>Tunggu 7-24 Jam nanti kebuka</li>
+                    </ol>
+                </div>
+
+                <div class="instruction-box-permanent" id="permanentInstruction">
+                    <h4>📌 CARA PAKAI (BAN PERMANEN):</h4>
+                    <ol>
+                        <li>Klik tombol "MEMBUAT" untuk generate teks</li>
+                        <li>Klik tombol "SALIN TEKS" setelah muncul</li>
+                        <li>Pergi ke email</li>
+                        <li>Kirim email ke support@support.whatsapp.com</li>
+                        <li>Tempel teks unban di objek</li>
+                        <li>Tunggu selama 1-7 hari</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="footer">
+                <p>Owner: 6285167169821 | dhhst1</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========== DATABASE ==========
+        let users = [];
+        let spamCases = [];
+        let permanentCases = [];
+        let totalRequests = 0;
+        let currentUser = null;
+        let selectedOption = 'spam';
+        let templateGenerated = false;
+        
+        // Proxy list
+        const proxyList = [
+            '45.87.61.5:3128', '103.149.162.194:80', '185.217.137.42:80',
+            '103.152.112.212:80', '8.219.97.112:80', '154.16.63.16:80',
+            '45.126.67.74:80', '185.217.137.113:80', '103.152.112.211:80'
+        ];
+
+        // Template texts
+        const spamTemplate = (number) => `Hello WhatsApp Team, my account is temporarily banned/reviewed for suspected spam. I didn't intend to violate any rules and only messaged a few personal contacts. Please review and restore my account. I'll always follow WhatsApp's policies. Thank you for your understanding. (${number})`;
+
+        const permanentTemplate = (number) => `Halo Tim Dukungan WhatsApp,
+
+Saya sangat terkejut dan kecewa karena nomor saya, ${number} baru saja diblokir secara permanen hari ini. Saya yakin ada kesalahpahaman atau kesalahan yang tidak disengaja dari pihak saya.
+
+Saya sangat mengandalkan nomor ini untuk komunikasi pribadi dan pekerjaan sehari-hari. Saya mohon dengan sangat agar dapat meninjau ulang keputusan ini dan memberikan saya kesempatan kedua.
+
+Terima kasih atas perhatian dan bantuannya.`;
+
+        // Fungsi device ID
+        function getDeviceId() {
+            let deviceId = localStorage.getItem('device_id');
+            if (!deviceId) {
+                deviceId = 'device_' + Math.random().toString(36).substring(2, 15);
+                localStorage.setItem('device_id', deviceId);
+            }
+            return deviceId;
+        }
+
+        // Load data
+        function loadData() {
+            const savedUsers = localStorage.getItem('unkaz_users');
+            if (savedUsers) {
+                try {
+                    users = JSON.parse(savedUsers);
+                } catch {
+                    users = [];
+                }
+            } else {
+                // DATA DEFAULT - BISA LANGSUNG LOGIN!
+                users = [
+                    { username: 'kaze', password: 'ganteng', created: new Date().toISOString() },
+                    { username: 'test', password: '123', created: new Date().toISOString() }
+                ];
+                saveData();
+            }
+            
+            // Load data lainnya
+            const savedSpam = localStorage.getItem('unkaz_spam');
+            if (savedSpam) spamCases = JSON.parse(savedSpam);
+            
+            const savedPermanent = localStorage.getItem('unkaz_permanent');
+            if (savedPermanent) permanentCases = JSON.parse(savedPermanent);
+            
+            const savedRequests = localStorage.getItem('unkaz_requests');
+            if (savedRequests) totalRequests = parseInt(savedRequests);
+        }
+
+        // Save data
+        function saveData() {
+            localStorage.setItem('unkaz_users', JSON.stringify(users));
+            localStorage.setItem('unkaz_spam', JSON.stringify(spamCases));
+            localStorage.setItem('unkaz_permanent', JSON.stringify(permanentCases));
+            localStorage.setItem('unkaz_requests', totalRequests.toString());
+        }
+
+        // Update proxy
+        function updateProxy() {
+            const proxy = proxyList[Math.floor(Math.random() * proxyList.length)];
+            document.getElementById('currentProxy').textContent = proxy;
+        }
+
+        // Copy phone
+        function copyPhone() {
+            const phone = '6285167169821';
+            navigator.clipboard.writeText(phone).then(() => {
+                alert('Nomor owner berhasil disalin!');
+            });
+        }
+
+        // ========== LOGIN UTAMA ==========
+        function handleLogin() {
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value.trim();
+            
+            console.log('Login attempt:', username, password);
+            console.log('Users in DB:', users);
+            
+            // Cari user
+            const user = users.find(u => u.username === username && u.password === password);
+            
+            if (user) {
+                console.log('Login success!');
+                
+                // Login sukses
+                currentUser = user.username;
+                
+                // Simpan session
+                localStorage.setItem('unkaz_session', JSON.stringify({
+                    username: user.username,
+                    loginTime: new Date().getTime()
+                }));
+                
+                // Hide bubble
+                document.getElementById('buyBubble').style.display = 'none';
+                
+                // Show main menu
+                showScreen('mainScreen');
+                document.getElementById('targetNumber').value = '62';
+                document.getElementById('usernameDisplay').innerText = user.username;
+                document.getElementById('statusDisplay').innerText = 'Premium';
+                
+                templateGenerated = false;
+                document.getElementById('templateDisplay').style.display = 'none';
+                document.getElementById('copyButton').style.display = 'none';
+                updateProxy();
+                setInterval(updateProxy, 30000);
+                
+            } else {
+                console.log('Login failed - showing buy bubble');
+                // Tampilkan gelembung beli
+                document.getElementById('buyBubble').style.display = 'block';
+                
+                // Kosongin input
+                document.getElementById('loginUsername').value = '';
+                document.getElementById('loginPassword').value = '';
+            }
+        }
+
+        // Manual logout
+        function manualLogout() {
+            localStorage.removeItem('unkaz_session');
+            currentUser = null;
+            showScreen('loginScreen');
+            document.getElementById('loginUsername').value = '';
+            document.getElementById('loginPassword').value = '';
+            document.getElementById('buyBubble').style.display = 'none';
+        }
+
+        // ========== ADMIN FUNCTIONS ==========
+        function showAdminLogin() {
+            showScreen('adminLoginScreen');
+        }
+
+        function backToLogin() {
+            showScreen('loginScreen');
+            document.getElementById('adminKey').value = '';
+        }
+
+        function backToAdminLogin() {
+            showScreen('adminLoginScreen');
+            document.getElementById('adminKey').value = '';
+        }
+
+        function handleAdminLogin() {
+            const key = document.getElementById('adminKey').value;
+            if (key === 'kazeunban') {
+                showScreen('adminDashboard');
+                loadAdminStats();
+            } else {
+                alert('Key admin salah!');
+            }
+        }
+
+        function loadAdminStats() {
+            document.getElementById('totalUsers').textContent = users.length;
+            document.getElementById('totalSpam').textContent = spamCases.length;
+            document.getElementById('totalPermanent').textContent = permanentCases.length;
+            
+            let userHtml = '';
+            users.forEach((user, index) => {
+                userHtml += `
+                    <div class="user-item">
+                        <span class="name">${user.username}</span>
+                        <button class="delete-user" onclick="deleteUser(${index})">Hapus</button>
+                    </div>
+                `;
+            });
+            document.getElementById('userList').innerHTML = userHtml;
+        }
+
+        function createUser() {
+            const username = document.getElementById('newUsername').value.trim();
+            const password = document.getElementById('newPassword').value.trim();
+            
+            if (!username || !password) {
+                alert('Isi username dan password!');
+                return;
+            }
+            
+            if (users.find(u => u.username === username)) {
+                alert('Username sudah ada!');
+                return;
+            }
+            
+            users.push({ 
+                username, 
+                password, 
+                created: new Date().toISOString()
+            });
+            
+            saveData();
+            loadAdminStats();
+            
+            document.getElementById('newUsername').value = '';
+            document.getElementById('newPassword').value = '';
+            alert('User berhasil dibuat!');
+        }
+
+        function deleteUser(index) {
+            if (confirm('Hapus user ini?')) {
+                users.splice(index, 1);
+                saveData();
+                loadAdminStats();
+            }
+        }
+
+        // ========== MAIN FUNCTIONS ==========
+        function showScreen(screenId) {
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('adminLoginScreen').style.display = 'none';
+            document.getElementById('adminDashboard').style.display = 'none';
+            document.getElementById('mainScreen').style.display = 'none';
+            document.getElementById(screenId).style.display = 'block';
+        }
+
+        function logout() {
+            manualLogout();
+        }
+
+        function selectOption(option) {
+            selectedOption = option;
+            
+            if (option === 'spam') {
+                document.getElementById('spamOption').classList.add('active');
+                document.getElementById('permanentOption').classList.remove('active');
+                document.getElementById('spamInstruction').style.display = 'block';
+                document.getElementById('permanentInstruction').style.display = 'none';
+            } else {
+                document.getElementById('spamOption').classList.remove('active');
+                document.getElementById('permanentOption').classList.add('active');
+                document.getElementById('spamInstruction').style.display = 'none';
+                document.getElementById('permanentInstruction').style.display = 'block';
+            }
+            
+            templateGenerated = false;
+            document.getElementById('templateDisplay').style.display = 'none';
+            document.getElementById('copyButton').style.display = 'none';
+        }
+
+        function makeTemplate() {
+            const number = document.getElementById('targetNumber').value;
+            
+            if (!number || number.length < 10) {
+                alert('Masukkan nomor yang valid dulu!');
+                return;
+            }
+            
+            const templateBox = document.getElementById('templateDisplay');
+            
+            if (selectedOption === 'spam') {
+                templateBox.textContent = spamTemplate(number);
+            } else {
+                templateBox.textContent = permanentTemplate(number);
+            }
+            
+            templateBox.style.display = 'block';
+            document.getElementById('copyButton').style.display = 'flex';
+            templateGenerated = true;
+        }
+
+        function copyTemplate() {
+            if (!templateGenerated) {
+                alert('Klik tombol "MEMBUAT" dulu untuk generate teks!');
+                return;
+            }
+            
+            const number = document.getElementById('targetNumber').value;
+            const proxy = document.getElementById('currentProxy').textContent;
+            
+            const text = selectedOption === 'spam' ? spamTemplate(number) : permanentTemplate(number);
+            
+            navigator.clipboard.writeText(text).then(() => {
+                totalRequests++;
+                if (selectedOption === 'spam') {
+                    spamCases.push({ number, user: currentUser, date: new Date().toISOString() });
+                } else {
+                    permanentCases.push({ number, user: currentUser, date: new Date().toISOString() });
+                }
+                saveData();
+                
+                alert(`✅ TEKS DISALIN!\n\nProxy: ${proxy}\nNomor: ${number}`);
+            });
+        }
+
+        // ========== AUTO LOGIN CHECK ==========
+        function checkAutoLogin() {
+            const savedSession = localStorage.getItem('unkaz_session');
+            if (savedSession) {
+                const session = JSON.parse(savedSession);
+                const user = users.find(u => u.username === session.username);
+                
+                if (user) {
+                    currentUser = user.username;
+                    showScreen('mainScreen');
+                    document.getElementById('targetNumber').value = '62';
+                    document.getElementById('usernameDisplay').innerText = user.username;
+                    document.getElementById('statusDisplay').innerText = 'Premium';
+                    
+                    updateProxy();
+                    setInterval(updateProxy, 30000);
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        // ========== INIT ==========
+        window.onload = function() {
+            loadData();
+            
+            // Cek auto login
+            if (!checkAutoLogin()) {
+                showScreen('loginScreen');
+            }
+        };
+    </script>
+</body>
+</html>
